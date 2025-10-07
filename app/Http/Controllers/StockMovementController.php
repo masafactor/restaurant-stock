@@ -102,7 +102,7 @@ class StockMovementController extends Controller
             ->with('success', '在庫異動を登録しました');
     }
 
-    // app/Http/Controllers/StockMovementController.php
+  
     public function show(StockMovement $stockMovement)
     {
         $this->authorize('view', $stockMovement);

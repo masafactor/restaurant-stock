@@ -50,11 +50,17 @@ Route::middleware('auth')->group(function () {
         ->name('daily-sales.import');
 
     // レポート
-    Route::get('reports/sales-summary',      [ReportController::class, 'salesSummary'])->name('reports.salesSummary');
-    Route::get('reports/purchase-vs-sales',  [ReportController::class, 'purchaseVsSales'])->name('reports.purchaseVsSales');
-    Route::get('reports/inventory-valuation',[ReportController::class, 'inventoryValuation'])->name('reports.inventoryValuation');
+    // 
+    Route::get('reports/sales-summary', [ReportController::class, 'salesSummary'])
+    ->name('reports.sales-summary');
 
-    Route::resource('locations', LocationController::class);
+
+    Route::get('reports/purchase-vs-sales',    [ReportController::class, 'purchaseVsSales'])
+    ->name('reports.purchase-vs-sales');
+
+    Route::get('reports/inventory-valuation', [ReportController::class, 'inventoryValuationPage'])
+        ->name('reports.inventory-valuation');
+        Route::resource('locations', LocationController::class);
     
     // ダッシュボード API
     Route::get('dashboard/summary', [DashboardController::class, 'summary'])->name('dashboard.summary');

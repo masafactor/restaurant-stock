@@ -68,6 +68,22 @@ const page = usePage()
                                 ロケーション
                                 </NavLink>
 
+                                <NavLink
+                                :href="route('reports.sales-summary')"
+                                :active="route().current('reports.sales-summary')">
+                                売上サマリー
+                                </NavLink>
+
+                                <NavLink :href="route('reports.purchase-vs-sales')" :active="route().current('reports.purchase-vs-sales')">
+                                売上 vs 仕入
+                                </NavLink>
+
+
+                                <NavLink :href="route('reports.inventory-valuation')" :active="route().current('reports.inventory-valuation')">
+                                    在庫評価額
+                                </NavLink>
+
+
                             </div>
                         </div>
 
