@@ -38,10 +38,16 @@ Route::middleware('auth')->group(function () {
     Route::resource('purchase-orders', PurchaseOrderController::class);
 
     // 状態遷移
-    Route::post('purchase-orders/{purchase_order}/submit',  [PurchaseOrderController::class, 'submit']);
-    Route::post('purchase-orders/{purchase_order}/receive', [PurchaseOrderController::class, 'receive']);
-    Route::post('purchase-orders/{purchase_order}/close',   [PurchaseOrderController::class, 'close']);
+    
+    Route::post('purchase-orders/{purchase_order}/submit',
+        [PurchaseOrderController::class, 'submit'])->name('purchase-orders.submit');
 
+    Route::post('purchase-orders/{purchase_order}/receive',
+        [PurchaseOrderController::class, 'receive'])->name('purchase-orders.receive');
+
+    Route::post('purchase-orders/{purchase_order}/close',
+        [PurchaseOrderController::class, 'close'])->name('purchase-orders.close');
+    
     Route::resource('stock-movements', \App\Http\Controllers\StockMovementController::class);
     Route::resource('menu-items', \App\Http\Controllers\MenuItemController::class);
 

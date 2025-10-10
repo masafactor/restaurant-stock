@@ -82,6 +82,14 @@ const page = usePage()
                                 <NavLink :href="route('reports.inventory-valuation')" :active="route().current('reports.inventory-valuation')">
                                     在庫評価額
                                 </NavLink>
+                                
+                                <NavLink
+                                :href="route('purchase-orders.index')"
+                                :active="route().current('purchase-orders.*')"
+                                >
+                                発注
+                                </NavLink>
+
 
 
                             </div>

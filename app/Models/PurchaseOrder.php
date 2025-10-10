@@ -18,11 +18,23 @@ class PurchaseOrder extends Model
         'supplier_id','status','ordered_at','expected_at','received_at','total','note'
     ];
 
+    
     protected $casts = [
         'ordered_at'  => 'date',
         'expected_at' => 'date',
         'received_at' => 'date',
+        'total'       => 'decimal:2',
     ];
+
+    /** 状態の初期化 */
+    protected static function booted()
+    {
+        static::creating(function ($po) {
+            $po->status = $po->status ?? self::STATUS_DRAFT; // ← ② 新規作成時に draft 固定
+        });
+    }
+
+
 
     public function supplier(){ return $this->belongsTo(Supplier::class); }
     public function lines(){ return $this->hasMany(PurchaseOrderLine::class); }
@@ -33,4 +45,20 @@ class PurchaseOrder extends Model
         $this->total = $this->lines()->sum('line_total');
         $this->save();
     }
+
+    // ---------- 状態判定 ----------
+    public function isDraft(): bool     { return $this->status === self::STATUS_DRAFT; }
+    public function isSubmitted(): bool { return $this->status === self::STATUS_SUBMITTED; }
+    public function isReceived(): bool  { return $this->status === self::STATUS_RECEIVED; }
+    public function isClosed(): bool    { return $this->status === self::STATUS_CLOSED; }
+
+        // ---------- スコープ ----------
+    public function scopeStatus($q, ?string $status)
+    {
+        return $status ? $q->where('status', $status) : $q;
+    }
+
+    // ---------- N+1防止（任意） ----------
+    protected $with = ['supplier']; // 一覧で常に supplier を読ませたいなら
+
 }
