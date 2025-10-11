@@ -237,6 +237,8 @@ public function receive(Request $request, PurchaseOrder $purchase_order)
         ->with('success', '受入を登録しました');
 }
 
+
+
 public function close(PurchaseOrder $purchase_order)
 {
     $this->authorize('close', $purchase_order);

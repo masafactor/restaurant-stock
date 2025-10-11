@@ -89,6 +89,9 @@ const page = usePage()
                                 >
                                 発注
                                 </NavLink>
+                                <NavLink :href="route('suppliers.index')" :active="route().current('suppliers.*')">
+                                仕入先
+                                </NavLink>
 
 
 
