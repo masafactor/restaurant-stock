@@ -93,6 +93,9 @@ const page = usePage()
                                 仕入先
                                 </NavLink>
 
+                                <NavLink :href="route('menu-items.index')" :active="route().current('menu-items.*')">
+                                メニュー
+                                </NavLink>
 
 
                             </div>

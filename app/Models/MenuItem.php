@@ -35,4 +35,12 @@ class MenuItem extends Model
         $this->cost = $sum;
         $this->save();
     }
+
+    public function calcCost(): float
+    {
+        return $this->ingredients()
+            ->join('items', 'items.id', '=', 'recipe_ingredients.item_id')
+            ->selectRaw('SUM(recipe_ingredients.qty * items.standard_cost) AS total_cost')
+            ->value('total_cost') ?? 0;
+    }
 }

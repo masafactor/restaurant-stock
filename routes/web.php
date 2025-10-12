@@ -51,6 +51,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('stock-movements', \App\Http\Controllers\StockMovementController::class);
     Route::resource('menu-items', \App\Http\Controllers\MenuItemController::class);
 
+    Route::post('menu-items/{menu_item}/recalc-cost', [\App\Http\Controllers\MenuItemController::class, 'recalcCost'])
+    ->name('menu-items.recalc-cost')
+    ->middleware('auth');
+    
     // 売上取込
     Route::post('daily-sales/import', \App\Http\Controllers\DailySalesImportController::class)
         ->name('daily-sales.import');
