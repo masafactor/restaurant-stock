@@ -29,7 +29,11 @@ class AppServiceProvider extends ServiceProvider
     }
 
     protected $policies = [
-    \App\Models\Item::class => \App\Policies\ItemPolicy::class,
+     \App\Models\Item::class       => \App\Policies\ItemPolicy::class,
+    \App\Models\Category::class   => \App\Policies\CategoryPolicy::class,
+    \App\Models\DailySale::class  => \App\Policies\DailySalePolicy::class,
+    \App\Models\StockMovement::class => \App\Policies\StockMovementPolicy::class,
+    
     ];
 
 }

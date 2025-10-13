@@ -97,6 +97,11 @@ const page = usePage()
                                 メニュー
                                 </NavLink>
 
+                                <!-- 売上CSVインポート -->
+                                <NavLink :href="route('daily-sales.import.page')" :active="route().current('daily-sales.import.page')">
+                                売上インポート
+                                </NavLink>
+
 
                             </div>
                         </div>

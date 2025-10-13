@@ -1,0 +1,23 @@
+<?php
+namespace App\Policies;
+
+use App\Models\User;
+use App\Models\DailySale;
+
+class DailySalePolicy
+{
+    public function create(User $user)
+    {
+        return in_array($user->role, ['Manager', 'Admin'], true);
+    }
+
+    public function update(User $user, DailySale $sale)
+    {
+        return in_array($user->role, ['Manager', 'Admin'], true);
+    }
+
+    public function viewAny(User $user)
+    {
+        return $user !== null;
+    }
+}

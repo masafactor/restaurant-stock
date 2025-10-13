@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DailySalesImportController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\LocationController;
@@ -56,8 +57,6 @@ Route::middleware('auth')->group(function () {
     ->middleware('auth');
     
     // 売上取込
-    Route::post('daily-sales/import', \App\Http\Controllers\DailySalesImportController::class)
-        ->name('daily-sales.import');
 
     // レポート
     // 
@@ -71,6 +70,12 @@ Route::middleware('auth')->group(function () {
     Route::get('reports/inventory-valuation', [ReportController::class, 'inventoryValuationPage'])
         ->name('reports.inventory-valuation');
         Route::resource('locations', LocationController::class);
+        
+    Route::get('/daily-sales/import', [DailySalesImportController::class, 'page'])
+        ->name('daily-sales.import.page');
+    Route::post('/daily-sales/import', [DailySalesImportController::class, 'import'])
+        ->name('daily-sales.import');
+
     
     // ダッシュボード API
     Route::get('dashboard/summary', [DashboardController::class, 'summary'])->name('dashboard.summary');

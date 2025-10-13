@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\DailySale;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ImportDailySalesRequest extends FormRequest
@@ -9,8 +10,7 @@ class ImportDailySalesRequest extends FormRequest
 
     public function authorize(): bool
     {
-        // 取込は Manager/Admin のみ
-        return $this->user()?->role !== 'Staff';
+       return true;
     }
     public function rules(): array
     {
